@@ -16,6 +16,8 @@ namespace Polymarket.Net.Objects.Internal
         public DateTime Timestamp { get; set; }
         [JsonPropertyName("seq")]
         public long Sequence { get; set; }
+        [JsonInclude, JsonPropertyName("sq")]
+        internal long SequenceInt { set => Sequence = value; }
     }
 
     internal record PolymarketPerpsSocketUpdate<T> : PolymarketPerpsSocketUpdate

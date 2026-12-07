@@ -64,7 +64,7 @@ namespace Polymarket.Net.SymbolOrderBooks
         /// <inheritdoc />
         protected override async Task<CallResult<UpdateSubscription>> DoStartAsync(CancellationToken ct)
         {
-            var result = await _socketClient.PerpsApi.ExchangeData.SubscribeToOrderBookUpdatesAsync(_symbolId, ProcessUpdate).ConfigureAwait(false);
+            var result = await _socketClient.PerpsApi.ExchangeData.SubscribeToOrderBookUpdatesAsync(_symbolId, 20, ProcessUpdate).ConfigureAwait(false);
             if (!result.Success)
                 return CallResult.Fail<UpdateSubscription>(result.Error);
 

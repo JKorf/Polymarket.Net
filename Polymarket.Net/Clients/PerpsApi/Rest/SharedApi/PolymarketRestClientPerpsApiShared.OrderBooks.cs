@@ -30,7 +30,7 @@ namespace Polymarket.Net.Clients.PerpsApi
 
             var result = await _api.ExchangeData.GetOrderBookAsync(
                 id.Value,
-                depth: request.Limit,
+                depth: request.Limit ?? 1000,
                 ct: ct).ConfigureAwait(false);
             if (!result.Success)
                 return HttpResult.Fail<SharedOrderBook>(result);

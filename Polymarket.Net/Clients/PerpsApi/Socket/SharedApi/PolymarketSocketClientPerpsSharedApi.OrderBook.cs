@@ -14,7 +14,7 @@ namespace Polymarket.Net.Clients.PerpsApi
     internal partial class PolymarketSocketClientPerpsSharedApi
     {
 
-        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, [20, 50])
+        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, [20, 50], false)
         {
             SupportsMultipleSymbols = true,
         };
@@ -31,13 +31,16 @@ namespace Polymarket.Net.Clients.PerpsApi
             if (symbols.Any(x => !x.HasValue))
                 return WebSocketResult.Fail<UpdateSubscription>(Exchange, ArgumentError.Invalid("Symbol", "Symbol not found, make sure GetFuturesSymbolsAsync has been called"));
 
-            var result = await _api.ExchangeData.SubscribeToOrderBookUpdatesAsync(symbols.Select(x => x!.Value), update => handler(update.ToType(
-                new SharedOrderBook(
-                    SharedQuantityType.BaseAsset,
-                    null,
-                    update.Data.Asks,
-                    update.Data.Bids
-                    ))), ct).ConfigureAwait(false);
+            var result = await _api.ExchangeData.SubscribeToOrderBookUpdatesAsync(
+                symbols.Select(x => x!.Value),
+                request.Limit ?? 50,
+                update => handler(update.ToType(
+                    new SharedOrderBook(
+                        SharedQuantityType.BaseAsset,
+                        update.SequenceNumber,
+                        update.Data.Asks,
+                        update.Data.Bids
+                        ))), ct).ConfigureAwait(false);
 
             return result;
         }

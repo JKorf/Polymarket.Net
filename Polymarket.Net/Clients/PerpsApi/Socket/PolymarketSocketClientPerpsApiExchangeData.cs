@@ -125,13 +125,15 @@ namespace Polymarket.Net.Clients.PerpsApi
         /// <inheritdoc />
         public async Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(
             long symbolId,
+            int? depth,
             Action<DataEvent<PolymarketPerpBookUpdate>> onUpdate,
             CancellationToken ct = default)
-            => await SubscribeToOrderBookUpdatesAsync(new[] { symbolId }, onUpdate, ct).ConfigureAwait(false);
+            => await SubscribeToOrderBookUpdatesAsync(new[] { symbolId }, depth, onUpdate, ct).ConfigureAwait(false);
 
         /// <inheritdoc />
         public async Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(
             IEnumerable<long> symbolIds,
+            int? depth,
             Action<DataEvent<PolymarketPerpBookUpdate>> onUpdate,
             CancellationToken ct = default)
         {
@@ -140,7 +142,8 @@ namespace Polymarket.Net.Clients.PerpsApi
                 _baseClient,
                 "book",
                 symbolIds,
-                onUpdate);
+                onUpdate,
+                postFix: depth == 50 ? depth?.ToString() : null);
             return await _baseClient.SubscribeAsync(_baseClient.BaseAddress.AppendPath("/v1/ws"), subscription, ct).ConfigureAwait(false);
         }
 

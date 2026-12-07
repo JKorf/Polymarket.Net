@@ -134,11 +134,13 @@ namespace Polymarket.Net.Interfaces.Clients.PredictionApi
         /// </para>
         /// </summary>
         /// <param name="symbolId">Symbol id to subscribe</param>
+        /// <param name="depth">Depth of the order book, 20 or 50</param>
         /// <param name="onUpdate">Update handler</param>
         /// <param name="ct">Cancellation token for closing this subscription</param>
         /// <returns>A stream subscription. This stream subscription can be used to be notified when the socket is disconnected/reconnected</returns>
         Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(
             long symbolId,
+            int? depth,
             Action<DataEvent<PolymarketPerpBookUpdate>> onUpdate,
             CancellationToken ct = default);
 
@@ -150,11 +152,13 @@ namespace Polymarket.Net.Interfaces.Clients.PredictionApi
         /// </para>
         /// </summary>
         /// <param name="symbolIds">Symbol ids to subscribe</param>
+        /// <param name="depth">Depth of the order book, 20 or 50</param>
         /// <param name="onUpdate">Update handler</param>
         /// <param name="ct">Cancellation token for closing this subscription</param>
         /// <returns>A stream subscription. This stream subscription can be used to be notified when the socket is disconnected/reconnected</returns>
         Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(
             IEnumerable<long> symbolIds,
+            int? depth,
             Action<DataEvent<PolymarketPerpBookUpdate>> onUpdate,
             CancellationToken ct = default);
 
