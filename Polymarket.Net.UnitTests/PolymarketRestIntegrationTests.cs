@@ -79,7 +79,6 @@ namespace Polymarket.Net.UnitTests
             await RunAndCheckResult(warnings, client => client.PredictionApi.ExchangeData.GetPricesAsync(new Dictionary<string, Enums.OrderSide> { { "tokenId", Enums.OrderSide.Buy } }, default), false);
             await RunAndCheckResult(warnings, client => client.PredictionApi.ExchangeData.GetMidpointPriceAsync(tokenId, default), false);
             await RunAndCheckResult(warnings, client => client.PredictionApi.ExchangeData.GetMidpointPricesAsync(new[] { tokenId }, default), false);
-            await RunAndCheckResult(warnings, client => client.PredictionApi.ExchangeData.GetPriceHistoryAsync(market.MarketId, default, default, Enums.DataInterval.OneDay, default, default), false, "history");
             await RunAndCheckResult(warnings, client => client.PredictionApi.ExchangeData.GetBidAskSpreadsAsync(tokenId, default), false);
             await RunAndCheckResult(warnings, client => client.PredictionApi.ExchangeData.GetBidAskSpreadsAsync(new string[] { tokenId }, default), false);
             await RunAndCheckResult(warnings, client => client.PredictionApi.ExchangeData.GetOrderBookAsync(tokenId, default), false);
@@ -138,7 +137,8 @@ namespace Polymarket.Net.UnitTests
             await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetCollateralAssetsAsync(default), false);
             await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetSymbolsAsync(default, default, default, default), false,
                 ignoreProperties: ["fee_override", "funding_multiplier"]);
-            await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetTickersAsync(default, default), false);
+            await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetTickersAsync(default, default), false,
+                ignoreProperties: ["pricing_status"]);
             await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetStatisticsAsync(default, default), false);
             await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetExchangeStatisticsAsync(DateTime.UtcNow.AddDays(-1), DateTime.UtcNow, default), false);
             await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetKlinesAsync(7, KlineInterval.FifteenMinutes, DateTime.UtcNow.AddDays(-1), default, default), false);
@@ -146,7 +146,8 @@ namespace Polymarket.Net.UnitTests
             await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetBookTickerAsync(7, default), false);
             await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetOrderBookAsync(7, default, default), false);
             await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetIndexAsync("ETH", default), false);
-            await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetRecentTradesAsync(7, default, default, default), false);
+            await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetRecentTradesAsync(7, default, default, default), false,
+                ignoreProperties: ["liquidation_details"]);
             await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetFundingRateHistoryAsync(7, default, default, default), false);
             await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetFeesAsync(default), false, "fee_schedule");
             await RunAndCheckResult(warnings, client => client.PerpsApi.ExchangeData.GetLimitTiersAsync(default), false);

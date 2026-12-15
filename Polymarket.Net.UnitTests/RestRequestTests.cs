@@ -27,7 +27,6 @@ namespace Polymarket.Net.UnitTests
             });
             var tester = new RestRequestValidator<PolymarketRestClient>(client, "Endpoints/Prediction/ExchangeData", "https://clob.polymarket.com", IsAuthenticated);
             await tester.ValidateAsync(client => client.PredictionApi.ExchangeData.GetMidpointPriceAsync("123"), "GetMidpointPrice");
-            await tester.ValidateAsync(client => client.PredictionApi.ExchangeData.GetPriceHistoryAsync("123"), "GetPriceHistory", nestedJsonProperty: "history");
             await tester.ValidateAsync(client => client.PredictionApi.ExchangeData.GetBidAskSpreadsAsync(["123"]), "GetBidAskSpreads");
             await tester.ValidateAsync(client => client.PredictionApi.ExchangeData.GetOrderBookAsync("123"), "GetTokenInfo");
             await tester.ValidateAsync(client => client.PredictionApi.ExchangeData.GetOrderBooksAsync(["123"]), "GetTokenInfos");

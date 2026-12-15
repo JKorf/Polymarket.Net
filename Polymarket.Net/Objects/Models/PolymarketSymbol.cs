@@ -124,6 +124,36 @@ public record PolymarketSymbol
     /// </summary>
     [JsonPropertyName("settlement")]
     public PolymarketSymbolSettlement? Settlement { get; set; }
+    /// <summary>
+    /// ["<c>post_only</c>"] Post only
+    /// </summary>
+    [JsonPropertyName("post_only")]
+    public bool? PostOnly { get; set; }
+    /// <summary>
+    /// ["<c>frozen</c>"] Frozen
+    /// </summary>
+    [JsonPropertyName("frozen")]
+    public bool? Frozen { get; set; }
+    /// <summary>
+    /// ["<c>sequence</c>"] Sequence
+    /// </summary>
+    [JsonPropertyName("sequence")]
+    public long? Sequence { get; set; }
+    /// <summary>
+    /// ["<c>share_unit_version</c>"] Share unit version
+    /// </summary>
+    [JsonPropertyName("share_unit_version")]
+    public int? ShareUnitVersion { get; set; }
+    /// <summary>
+    /// ["<c>split_phase</c>"] Split phase
+    /// </summary>
+    [JsonPropertyName("split_phase")]
+    public string? SplitPhase { get; set; }
+    /// <summary>
+    /// ["<c>price_observed_at</c>"] Price observe time
+    /// </summary>
+    [JsonPropertyName("price_observed_at")]
+    public DateTime? PriceObservedAt { get; set; }
 }
 
 /// <summary>

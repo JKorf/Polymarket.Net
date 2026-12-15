@@ -31,6 +31,11 @@ public record PolymarketStatistics
     [JsonPropertyName("open_price")]
     public decimal OpenPrice { get; set; }
     /// <summary>
+    /// ["<c>share_unit_version</c>"] Share unit version
+    /// </summary>
+    [JsonPropertyName("share_unit_version")]
+    public int? ShareUnitVersion { get; set; }
+    /// <summary>
     /// ["<c>klines</c>"] Klines
     /// </summary>
     [JsonPropertyName("klines")]
