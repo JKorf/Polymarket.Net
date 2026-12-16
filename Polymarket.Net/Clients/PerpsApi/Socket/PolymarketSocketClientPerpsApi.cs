@@ -37,6 +37,7 @@ namespace Polymarket.Net.Clients.PerpsApi
     internal partial class PolymarketSocketClientPerpsApi : SocketApiClient<PolymarketEnvironment, PolymarketPerpsAuthenticationProvider, PolymarketCredentials>, IPolymarketSocketClientPerpsApi
     {
         #region fields
+        private readonly Lazy<PolymarketSocketClientPerpsSharedApi> _sharedApi;
         public new PolymarketSocketOptions ClientOptions => (PolymarketSocketOptions)base.ClientOptions;
 
         protected override ErrorMapping ErrorMapping => PolymarketErrors.Errors;
@@ -44,7 +45,7 @@ namespace Polymarket.Net.Clients.PerpsApi
         #endregion
 
         /// <inheritdoc />
-        public IPolymarketSocketClientPerpsSharedApi SharedApi { get; }
+        public IPolymarketSocketClientPerpsSharedApi SharedApi => _sharedApi.Value;
         /// <inheritdoc />
         public IPolymarketSocketClientPerpsApiAccount Account { get; }
         /// <inheritdoc />
@@ -87,7 +88,7 @@ namespace Polymarket.Net.Clients.PerpsApi
             ExchangeData = new PolymarketSocketClientPerpsApiExchangeData(_logger, this);
             Trading = new PolymarketSocketClientPerpsApiTrading(_logger, this);
 
-            SharedApi = new PolymarketSocketClientPerpsSharedApi(this);
+            _sharedApi = new(() => new PolymarketSocketClientPerpsSharedApi(this));
         }
         #endregion
 

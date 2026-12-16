@@ -26,7 +26,7 @@ namespace Polymarket.Net.Clients.PerpsApi
     internal partial class PolymarketRestClientPerpsApi : RestApiClient<PolymarketEnvironment, PolymarketPerpsAuthenticationProvider, PolymarketCredentials>, IPolymarketRestClientPerpsApi
     {
         #region fields 
-        private readonly IPolymarketRestClientPerpsSharedApi _sharedApi;
+        private readonly Lazy<IPolymarketRestClientPerpsSharedApi> _sharedApi;
         private static readonly ConcurrentDictionary<string, PolymarketSymbolCache> _symbolCaches = new ConcurrentDictionary<string, PolymarketSymbolCache>();
         protected override ErrorMapping ErrorMapping => PolymarketErrors.Errors;
         public new PolymarketRestOptions ClientOptions => (PolymarketRestOptions)base.ClientOptions;
@@ -34,7 +34,7 @@ namespace Polymarket.Net.Clients.PerpsApi
         /// <inheritdoc />
         protected override IRestMessageHandler MessageHandler { get; } = new PolymarketRestPerpsMessageHandler(PolymarketErrors.Errors);
 
-        public IPolymarketRestClientPerpsSharedApi SharedApi => _sharedApi;
+        public IPolymarketRestClientPerpsSharedApi SharedApi => _sharedApi.Value;
         public IPolymarketRestClientPerpsApiAccount Account { get; set; }
         public IPolymarketRestClientPerpsApiExchangeData ExchangeData { get; set; }
         public IPolymarketRestClientPerpsApiTrading Trading { get; set; }
@@ -54,7 +54,7 @@ namespace Polymarket.Net.Clients.PerpsApi
             ExchangeData = new PolymarketRestClientPerpsApiExchangeData(this);
             Trading = new PolymarketRestClientPerpsApiTrading(this);
 
-            _sharedApi = new PolymarketRestClientPerpsSharedApi(this);
+            _sharedApi = new(() => new PolymarketRestClientPerpsSharedApi(this));
         }
         #endregion
 
