@@ -54,6 +54,11 @@ namespace Polymarket.Net.UnitTests
         [Test]
         public override async Task RunAsync()
         {
+            // Don't run socket tests on build server, can't connect
+            var buildServer = Environment.GetEnvironmentVariable("BUILDSERVER");
+            if (buildServer == "1")
+                return;
+
             // Symbols cache required
             var client = (IPolymarketSharedApiClient)GetClient();
             await client.PerpsRest.GetFuturesSymbolsAsync(new GetSymbolsRequest());
