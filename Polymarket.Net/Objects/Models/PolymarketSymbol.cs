@@ -159,6 +159,11 @@ public record PolymarketSymbol
     /// </summary>
     [JsonPropertyName("price_observed_at")]
     public DateTime? PriceObservedAt { get; set; }
+    /// <summary>
+    /// ["<c>post_only_since</c>"] Post only since
+    /// </summary>
+    [JsonPropertyName("post_only_since")]
+    public DateTime? PostOnlySince { get; set; }
 }
 
 /// <summary>
