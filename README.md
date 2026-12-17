@@ -411,6 +411,11 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 5.4.0 - 17 Dec 2026
+    * Updated CryptoExchange.Net to v13.9.0
+    * Updated Shared API implementations to Lazy to reduce overhead when not used
+    * Updated PolymarketTicker, PolymarketSymbol, PolymarketStatistics models
+
 * Version 5.3.0 - 08 Dec 2026
     * Updated CryptoExchange.Net to v13.6.0
     * Added depth parameter to Perps SubscribeToOrderBookUpdatesAsync
