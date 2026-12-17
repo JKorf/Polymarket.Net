@@ -95,6 +95,11 @@ public record PolymarketSymbol
     [JsonPropertyName("max_leverage")]
     public decimal MaxLeverage { get; set; }
     /// <summary>
+    /// ["<c>opens_at</c>"] Open time
+    /// </summary>
+    [JsonPropertyName("opens_at")]
+    public DateTime? OpenTime { get; set; }
+    /// <summary>
     /// ["<c>risk_tiers</c>"] Risk tiers
     /// </summary>
     [JsonPropertyName("risk_tiers")]
